@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>土豆姐常用提示词 · 开发人员速查手册</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2329;
+    --text-sub: #646a73;
+    --border: #e5e6eb;
+    --accent: #3370ff;
+    --accent-soft: #e8f0ff;
+    --code-bg: #1e1f24;
+    --code-text: #e6e8eb;
+    --tag-bg: #f0f1f3;
+    --shadow: 0 1px 3px rgba(31, 35, 41, .08), 0 4px 12px rgba(31, 35, 41, .06);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* Header */
+  header.hero {
+    padding: 48px 20px 32px;
+    text-align: center;
+    background: linear-gradient(135deg, #f3f7ff 0%, #f9f5ff 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+  header.hero p { color: var(--text-sub); font-size: 15px; max-width: 620px; margin: 0 auto; }
+
+  /* Nav */
+  nav.toc {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246, 247, 249, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  nav.toc .inner {
+    max-width: 980px; margin: 0 auto; padding: 12px 20px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  nav.toc a {
+    font-size: 13px; color: var(--text-sub); text-decoration: none;
+    padding: 6px 12px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--border); transition: all .15s;
+  }
+  nav.toc a:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  /* Section */
+  section { margin-bottom: 44px; scroll-margin-top: 70px; }
+  section > h2 {
+    font-size: 20px; font-weight: 700; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  section > h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600;
+  }
+  section > .desc { color: var(--text-sub); font-size: 14px; margin-bottom: 18px; }
+
+  /* Card */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; margin-bottom: 10px;
+  }
+  .card-head .title { font-weight: 600; font-size: 15px; }
+  .card-head .scene {
+    display: inline-block; margin-top: 4px; font-size: 12px; color: var(--text-sub);
+  }
+  .prompt {
+    position: relative; background: var(--code-bg); border-radius: 10px;
+    padding: 14px 44px 14px 16px; margin-bottom: 10px;
+  }
+  .prompt code {
+    display: block; font-family: "SF Mono", "JetBrains Mono", Consolas, "Menlo", monospace;
+    font-size: 13.5px; color: var(--code-text); white-space: pre-wrap; word-break: break-word;
+  }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(255, 255, 255, .12); color: var(--code-text);
+    border: 1px solid rgba(255, 255, 255, .18); border-radius: 7px;
+    font-size: 12px; padding: 5px 10px; cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, .22); }
+  .copy-btn.copied { background: #2ea121; border-color: #2ea121; color: #fff; }
+
+  /* Meaning row: 中文释义 + 浅色复制按钮 */
+  .meaning-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px;
+  }
+  .meaning { font-size: 14px; color: var(--text-sub); flex: 1; }
+  .meaning strong { color: var(--text); }
+  .copy-btn-zh {
+    flex-shrink: 0; background: var(--card); color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 7px;
+    font-size: 12px; padding: 5px 10px; cursor: pointer; transition: all .15s;
+    font-family: inherit; margin-top: 2px;
+  }
+  .copy-btn-zh:hover { background: var(--accent-soft); }
+  .copy-btn-zh.copied { background: #2ea121; border-color: #2ea121; color: #fff; }
+
+  /* Multi-line block (section 2) */
+  .prompt.multi code { line-height: 1.7; }
+
+  /* Principles */
+  .principles {
+    background: var(--card); border: 1px dashed var(--border);
+    border-radius: var(--radius); padding: 20px 24px;
+  }
+  .principles ul { list-style: none; }
+  .principles li {
+    padding: 8px 0; font-size: 14.5px; display: flex; gap: 10px;
+  }
+  .principles li::before { content: "→"; color: var(--accent); flex-shrink: 0; }
+  .principles li code {
+    background: var(--tag-bg); padding: 1px 6px; border-radius: 5px;
+    font-family: "SF Mono", Consolas, monospace; font-size: 13px;
+  }
+
+  footer { text-align: center; color: var(--text-sub); font-size: 13px; padding-top: 20px; }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: #fff; padding: 10px 18px; border-radius: 10px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: all .2s; z-index: 100;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 640px) {
+    header.hero h1 { font-size: 22px; }
+    .card { padding: 14px 16px; }
+    nav.toc .inner { gap: 6px; }
+    nav.toc a { font-size: 12px; padding: 5px 10px; }
+    .meaning-row { flex-direction: column; gap: 6px; }
+    .copy-btn-zh { margin-top: 0; align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🥔 土豆姐常用提示词</h1>
+  <p>面向软件开发人员的提示词速查手册：英文原版与中文释义均可一键复制，附适用场景，适合在 Cursor / Claude Code / 豆包等 AI 编程助手中直接使用。</p>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#s1">一、对齐目标</a>
+    <a href="#s2">二、工程优化</a>
+    <a href="#s3">三、术语补全</a>
+    <a href="#s4">四、深度提问</a>
+    <a href="#s5">五、Agent 与规范</a>
+    <a href="#s6">六、短指令</a>
+    <a href="#s7">七、配套心法</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- 一、对齐目标 -->
+  <section id="s1">
+    <h2><span class="num">1</span>对齐目标（最常用）</h2>
+    <p class="desc">需求零散、口述完想法或多窗口并行开发时，先让 AI 复述目标、同步进度，避免跑偏。</p>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">复述目标，先确认再干活</div>
+          <div class="scene">适用：想法零散、语音口述完需求之后</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>restate in your own words what you think my goals are and what the problem i'm trying to solve is</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">用你自己的话复述：你认为我的目标是什么、我要解决的问题是什么。</p>
+        <button class="copy-btn-zh" data-copy-text="用你自己的话复述：你认为我的目标是什么、我要解决的问题是什么。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">快速同步进度（多窗口并行开发）</div>
+          <div class="scene">适用：隔了一段时间回来继续开发</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">同步上次消息之后的全部进展；需要我决策的事项给精简摘要，方便拍板。</p>
+        <button class="copy-btn-zh" data-copy-text="同步上次消息之后的全部进展；需要我决策的事项给精简摘要，方便拍板。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">去黑话、精简表达</div>
+          <div class="scene">适用：AI 输出堆砌术语、看不懂时（对应 /bro）</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">重说上一段，去掉专业黑话，简洁通顺，像人跟人沟通。</p>
+        <button class="copy-btn-zh" data-copy-text="重说上一段，去掉专业黑话，简洁通顺，像人跟人沟通。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">反向采访我（需求模糊时）</div>
+          <div class="scene">适用：需求没想清楚，让 AI 一步步追问</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>Help me uncover what I haven't told you yet. Ask only one question at a time.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">帮我挖出我没说清楚的隐含信息，一次只问一个问题。</p>
+        <button class="copy-btn-zh" data-copy-text="帮我挖出我没说清楚的隐含信息，一次只问一个问题。">复制中文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、工程优化 -->
+  <section id="s2">
+    <h2><span class="num">2</span>“带一点妄想”的工程优化提示词</h2>
+    <p class="desc">不是真的强求 100 倍，而是逼 AI 跳出局部微调，换方案思考。</p>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">跳出局部优化的四条硬核诉求</div>
+          <div class="scene">适用：代码臃肿、性能瓶颈、想重构时</div>
+        </div>
+      </div>
+      <div class="prompt multi">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>make this 100x faster
+delete half the codebase without breaking anything
+turn every bug we've ever fixed into a property test
+find all implicit invariants, formally prove them or find counterexamples</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">
+          <strong>逐条翻译：</strong><br>
+          · 把这个提速 100 倍<br>
+          · 在不破坏任何功能的前提下删掉一半代码库<br>
+          · 把我们修复过的每一个 bug 转为属性测试<br>
+          · 找出所有隐式不变量，做形式化证明或找出反例
+        </p>
+        <button class="copy-btn-zh" data-copy-text="把这个提速 100 倍
+在不破坏任何功能的前提下删掉一半代码库
+把我们修复过的每一个 bug 转为属性测试
+找出所有隐式不变量，做形式化证明或找出反例">复制中文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、术语补全 -->
+  <section id="s3">
+    <h2><span class="num">3</span>词穷、不知道专业术语时</h2>
+    <p class="desc">先让 AI 教术语，再用专业词重写你的需求（对应 /reframe 思路）。</p>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">术语补全并改写需求</div>
+          <div class="scene">适用：只能用大白话描述，说不清技术概念时</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>I lack the vocabulary to describe what I want. Teach me the proper terminology, then rewrite my request using those terms.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">我缺少描述这个需求的专业词汇；先教我术语，再用专业词重写我的需求。</p>
+        <button class="copy-btn-zh" data-copy-text="我缺少描述这个需求的专业词汇；先教我术语，再用专业词重写我的需求。">复制中文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、深度提问 -->
+  <section id="s4">
+    <h2><span class="num">4</span>深度提问、实证导向</h2>
+    <p class="desc">要求 evidence / proof，拒绝“看起来没问题”的结论。</p>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">四要素回答法</div>
+          <div class="scene">适用：技术选型、方案评审、调研结论需要依据时</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>Answer these four: what an expert would do, what primary sources they use, what tools they apply, and what evidence proves correctness.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">回答四点：专家会怎么做、看哪些一手资料、使用什么工具、用什么证据证明正确。</p>
+        <button class="copy-btn-zh" data-copy-text="回答四点：专家会怎么做、看哪些一手资料、使用什么工具、用什么证据证明正确。">复制中文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、Agent 与代码规范 -->
+  <section id="s5">
+    <h2><span class="num">5</span>Agent 与代码规范思路（pstack 体系）</h2>
+    <p class="desc">裸跑优先观察失败；重复错误沉淀为检查/测试/架构防护，而不是堆文字规则。</p>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">裸跑优先原则</div>
+          <div class="scene">适用：搭建新 Agent / 新技能，先不要预设一堆规则</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>start with nothing. don't download any plugins or skills. no AGENTS.md either. just prompt and observe the failure modes.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">从零开始，不要先装插件、技能、规则文档；先跑，观察它会在哪里翻车。</p>
+        <button class="copy-btn-zh" data-copy-text="从零开始，不要先装插件、技能、规则文档；先跑，观察它会在哪里翻车。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">错误沉淀为防护机制</div>
+          <div class="scene">适用：同类问题反复出现，想固化规范时</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>If the same mistake appears twice, turn it into a static check, test or architectural guard instead of adding prose rules.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">同一错误出现两次，就转为静态检查、测试或架构防护，而不是只加文字规则。</p>
+        <button class="copy-btn-zh" data-copy-text="同一错误出现两次，就转为静态检查、测试或架构防护，而不是只加文字规则。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">交付要可验证</div>
+          <div class="scene">适用：AI 声称“已修好”，需要拿出证据时</div>
+        </div>
+      </div>
+      <div class="prompt">
+        <button class="copy-btn" data-copy-en>复制英文</button>
+        <code>Show me your work. Provide measurable evidence, test runs, diffs or performance comparisons. Do not just claim it is fixed.</code>
+      </div>
+      <div class="meaning-row">
+        <p class="meaning">展示你的工作成果，提供可衡量证据、测试结果、diff、性能对比，不要只说“修好了”。</p>
+        <button class="copy-btn-zh" data-copy-text="展示你的工作成果，提供可衡量证据、测试结果、diff、性能对比，不要只说“修好了”。">复制中文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、短指令 -->
+  <section id="s6">
+    <h2><span class="num">6</span>开发常用短指令</h2>
+    <p class="desc">直接附在需求末尾即可使用。</p>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="title">先删减，再新增</div></div>
+      </div>
+      <div class="prompt"><button class="copy-btn" data-copy-en>复制英文</button><code>use subtract before you add</code></div>
+      <div class="meaning-row">
+        <p class="meaning">先删减，再新增——不要盲目叠加逻辑。</p>
+        <button class="copy-btn-zh" data-copy-text="先删减，再新增——不要盲目叠加逻辑。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="title">拿出证据证明正确</div></div>
+      </div>
+      <div class="prompt"><button class="copy-btn" data-copy-en>复制英文</button><code>prove it works</code></div>
+      <div class="meaning-row">
+        <p class="meaning">拿出证据证明它正确。</p>
+        <button class="copy-btn-zh" data-copy-text="拿出证据证明它正确。">复制中文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="title">清理冗余注释</div></div>
+      </div>
+      <div class="prompt"><button class="copy-btn" data-copy-en>复制英文</button><code>/no-comments</code></div>
+      <div class="meaning-row">
+        <p class="meaning">清理冗余注释，把约束放到类型、Lint、测试里。</p>
+        <button class="copy-btn-zh" data-copy-text="清理冗余注释，把约束放到类型、Lint、测试里。">复制中文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 七、配套心法 -->
+  <section id="s7">
+    <h2><span class="num">7</span>配套心法（不是提示词，但很关键）</h2>
+    <div class="principles">
+      <ul>
+        <li>目标优先，少写过程指令：<code>give the goal, not the recipe</code></li>
+        <li>想要更快，先做更深：<code>if you want to go fast, go deep first</code></li>
+        <li>技能从重复失败里沉淀，而不是一次性堆一大堆预设规则</li>
+        <li>验收看证据，而不是看 AI 说的漂亮话</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>提示词内容整理自土豆姐（Lauren Tan / poteto）公开高频用法 · 仅供个人开发参考</footer>
+</div>
+
+<div id="toast">已复制到剪贴板</div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  async function copyText(text, btn, copiedLabel) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    btn.classList.add('copied');
+    const original = btn.textContent;
+    btn.textContent = copiedLabel;
+    showToast();
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.textContent = original;
+    }, 1500);
+  }
+
+  // 英文：取代码块内 code 的文本
+  document.querySelectorAll('[data-copy-en]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.closest('.prompt').querySelector('code');
+      copyText(code.innerText, btn, '已复制');
+    });
+  });
+
+  // 中文：取 data-copy-text 属性中的纯文本
+  document.querySelectorAll('[data-copy-text]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      copyText(btn.getAttribute('data-copy-text'), btn, '已复制');
+    });
+  });
+
+  function showToast() {
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+</script>
+
+</body>
+</html>
